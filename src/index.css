@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lexend", system-ui, sans-serif;
+
+  --color-primary: #b51c01;
+  --color-primary-fixed: #ffdad3;
+  --color-primary-fixed-dim: #ffb4a5;
+  --color-primary-container: #d9371b;
+  
+  --color-secondary: #9f4030;
+  --color-secondary-container: #ff8a75;
+  --color-secondary-fixed: #ffdad4;
+  --color-secondary-fixed-dim: #ffb4a6;
+
+  --color-tertiary: #00657b;
+  --color-tertiary-container: #007f9b;
+  --color-tertiary-fixed: #b4ebff;
+  --color-tertiary-fixed-dim: #62d4f7;
+
+  --color-surface: #fff8f6;
+  --color-surface-dim: #f1d4ce;
+  --color-surface-bright: #fff8f6;
+  --color-surface-container: #ffe9e5;
+  --color-surface-container-low: #fff0ee;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #ffe2dc;
+  --color-surface-container-highest: #fadcd6;
+  --color-on-surface: #271814;
+  --color-on-surface-variant: #5b403b;
+  
+  --color-outline: #907069;
+  --color-outline-variant: #e4beb6;
+  
+  --color-background: #fff8f6;
+  --color-on-background: #271814;
+  
+  --color-inverse-surface: #3e2c28;
+  --color-inverse-on-surface: #ffede9;
+  --color-inverse-primary: #ffb4a5;
+}
+
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  
+  .coral-gradient {
+    @apply bg-gradient-to-br from-[#FF5233] to-[#B51C01];
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(181, 28, 1, 0.05) 25%,
+      rgba(181, 28, 1, 0.1) 50%,
+      rgba(181, 28, 1, 0.05) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+body {
+  @apply bg-[#0f0705] text-white font-sans min-h-screen overflow-x-hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display;
+}
